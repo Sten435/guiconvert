@@ -1,0 +1,41 @@
+name: guiconvert
+description: 'Graphical user interface image converter'
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+    sdk: ^3.11.0
+
+dependencies:
+    flutter:
+        sdk: flutter
+
+    cupertino_icons: ^1.0.8
+    desktop_drop: ^0.7.0
+    bloc: ^9.2.0
+    cross_file: ^0.3.5+2
+    equatable: ^2.0.8
+    flutter_bloc: ^9.1.1
+    flutter95: ^1.4.0
+    image: ^4.5.4
+
+    iconvert:
+        path: /Users/persoons/Desktop/iconvert
+
+dev_dependencies:
+    flutter_test:
+        sdk: flutter
+
+    flutter_lints: ^6.0.0
+    icons_launcher: ^3.1.0
+
+flutter:
+    uses-material-design: true
+    fonts:
+        - family: Windows95
+          fonts:
+              - asset: assets/fonts/MS-Sans-Serif.ttf
+                weight: 400
+              - asset: assets/fonts/MS-Sans-Serif-Bold.ttf
+                weight: 700
