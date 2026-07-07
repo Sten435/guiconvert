@@ -20,10 +20,14 @@ class BlueButton95 extends StatefulWidget {
 }
 
 class _BlueButton95State extends State<BlueButton95> {
+  static const _buttonTextSize = 13.0;
+
   bool _tapped = false;
 
   @override
   Widget build(BuildContext context) {
+    final enabled = widget.onTap != null;
+
     return SizedBox(
       height: widget.height,
       child: GestureDetector(
@@ -34,40 +38,38 @@ class _BlueButton95State extends State<BlueButton95> {
         onTapUp: (details) => setState(() => _tapped = false),
         onTapCancel: () => setState(() => _tapped = false),
         child: Container(
-          decoration: _tapped
-              ? Flutter95.pressedDecorationOutside
-              : Flutter95.elevatedDecorationOutside,
+          decoration: _tapped ? Flutter95.pressedDecorationOutside : Flutter95.elevatedDecorationOutside,
           child: Container(
             padding: widget.padding,
-            decoration: BoxDecoration(
-              color: Flutter95.primary,
-              border: Border(
-                top: BorderSide(
-                  color: _tapped ? Flutter95.grays[2] : Flutter95.grays[0],
-                  width: 1.5,
-                ),
-                left: BorderSide(
-                  color: _tapped ? Flutter95.grays[2] : Flutter95.grays[0],
-                  width: 1.5,
-                ),
-                bottom: BorderSide(
-                  color: _tapped ? Flutter95.grays[0] : Flutter95.grays[2],
-                  width: 1.5,
-                ),
-                right: BorderSide(
-                  color: _tapped ? Flutter95.grays[0] : Flutter95.grays[2],
-                  width: 1.5,
-                ),
-              ),
-            ),
+            decoration: enabled
+                ? BoxDecoration(
+                    color: Flutter95.primary,
+                    border: Border(
+                      top: BorderSide(
+                        color: _tapped ? Flutter95.grays[2] : Flutter95.grays[0],
+                        width: 1.5,
+                      ),
+                      left: BorderSide(
+                        color: _tapped ? Flutter95.grays[2] : Flutter95.grays[0],
+                        width: 1.5,
+                      ),
+                      bottom: BorderSide(
+                        color: _tapped ? Flutter95.grays[0] : Flutter95.grays[2],
+                        width: 1.5,
+                      ),
+                      right: BorderSide(
+                        color: _tapped ? Flutter95.grays[0] : Flutter95.grays[2],
+                        width: 1.5,
+                      ),
+                    ),
+                  )
+                : Flutter95.elevatedDecoration,
             child: DefaultTextStyle(
-              style: widget.onTap != null
-                  ? Flutter95.textStyle.copyWith(color: Flutter95.white, fontSize: 16)
-                  : Flutter95.disabledTextStyle,
+              style: enabled
+                  ? Flutter95.textStyle.copyWith(color: Flutter95.white, fontSize: _buttonTextSize)
+                  : Flutter95.disabledTextStyle.copyWith(fontSize: _buttonTextSize),
               child: Padding(
-                padding: _tapped
-                    ? const EdgeInsets.only(top: 1.0, left: 1.0)
-                    : const EdgeInsets.all(0.0),
+                padding: _tapped ? const EdgeInsets.only(top: 1.0, left: 1.0) : const EdgeInsets.all(0.0),
                 child: Center(child: widget.child),
               ),
             ),

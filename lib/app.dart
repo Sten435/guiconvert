@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:guiconvert/app/app_manager_provider.dart';
 import 'package:guiconvert/app/app_router.dart';
 import 'package:guiconvert/app/app_theme.dart';
 
@@ -14,9 +13,7 @@ class _AppState extends State<App> {
   @override
   Widget build(BuildContext context) {
     return AppTheme(
-      child: AppManagerProvider(
-        child: AppRouter(),
-      ),
+      child: AppRouter(),
     );
   }
 }

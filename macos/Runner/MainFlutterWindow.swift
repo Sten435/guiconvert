@@ -197,6 +197,14 @@ class MainFlutterWindow: NSWindow {
   private var titleBarView: Win95TitleBarView?
   private var titleLabelField: NSTextField?
 
+  override var canBecomeKey: Bool {
+    true
+  }
+
+  override var canBecomeMain: Bool {
+    true
+  }
+
   private func registerBundledWindows95Font() {
     guard let frameworksPath = Bundle.main.privateFrameworksPath else {
       return
@@ -257,7 +265,7 @@ class MainFlutterWindow: NSWindow {
 
   override func awakeFromNib() {
     let flutterViewController = FlutterViewController()
-    let fixedSize = NSSize(width: 500, height: 500)
+    let fixedSize = NSSize(width: 500, height: 550)
 
     super.awakeFromNib()
 
@@ -362,6 +370,7 @@ class MainFlutterWindow: NSWindow {
 
     // show + focus
     self.makeKeyAndOrderFront(nil)
+    self.makeFirstResponder(flutterViewController.view)
     NSApp.activate(ignoringOtherApps: true)
     updateWindowActiveAppearance()
   }

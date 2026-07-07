@@ -11,24 +11,23 @@ dependencies:
     flutter:
         sdk: flutter
 
-    cupertino_icons: ^1.0.8
-    desktop_drop: ^0.7.0
-    bloc: ^9.2.0
+    desktop_drop: ^0.7.1
     cross_file: ^0.3.5+2
-    equatable: ^2.0.8
-    flutter_bloc: ^9.1.1
     flutter95: ^1.4.0
-    image: ^4.5.4
+    provider: "^6.1.5+1"
 
     iconvert:
         path: /Users/persoons/Desktop/iconvert
-
+    file_picker: ^11.0.2
+    path: ^1.9.1
+    archive: ^4.0.9
 dev_dependencies:
     flutter_test:
         sdk: flutter
 
     flutter_lints: ^6.0.0
     icons_launcher: ^3.1.0
+    image: ^4.9.1
 
 flutter:
     uses-material-design: true
